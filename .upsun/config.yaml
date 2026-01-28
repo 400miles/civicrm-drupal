@@ -1,0 +1,27 @@
+# Upsun configuration, generated using AI at: 2026-01-28T10:41:26-08:00
+# AI can make mistakes. Please modify this file to suit your needs.
+applications:
+  app:
+    type: php:8.5
+    build:
+      flavor: none
+    hooks:
+      build: |
+        set -ex
+        composer install --no-dev --no-interaction --no-progress
+    web:
+      locations:
+        /:
+          root: web
+          passthru: /api.php
+    relationships:
+      database: {}
+
+services:
+  database:
+    type: mariadb:11.8
+
+routes:
+  https://{default}/:
+    type: upstream
+    upstream: app:http
